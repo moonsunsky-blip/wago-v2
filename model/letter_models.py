@@ -16,13 +16,6 @@ class CanaSystem(Base):
     translate = Column(String, nullable = False)
     type = Column(String, nullable = False)
 
-class Vocabulary(Base):
-    __tablename__ = "vocab"
-
-    id = Column(Integer, primary_key = True, autoincrement = True)
-    words = Column(String, nullable = False)
-    romaji = Column(String, nullable = False)
-    translate = Column(String, nullable = False)
 
 class Kanji(Base):
     __tablename__ = "kanji"
@@ -42,4 +35,14 @@ class Grammar(Base):
     structure = Column(String, nullable = False)
     meaning = Column(String, nullable = False)
     explanation = Column(Text, nullable = False)
-    
+
+# ================== Type of words level =============
+
+class Vocabulary(Base):
+    __tablename__ = "vocab"
+
+    id = Column(Integer, primary_key = True, autoincrement = True)
+    words = Column(String, nullable = False)
+    romaji = Column(String, nullable = False)
+    translate = Column(String, nullable = False)
+    level = Column(String, nullable = False)
