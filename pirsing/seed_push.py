@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal, engine
 from model import letter_models as models
 
+models.Vocabulary.__table__.drop(bind = engine)
+
 log = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent / "data" / "txt_data"
@@ -29,7 +31,8 @@ TASKS: tuple[SeedTask, ...] = (
     SeedTask(
         file_name="N5_words.txt",
         model=models.Vocabulary,
-        fields=("words", "romaji", "translate", {"level" : "N5"}),
+        fields=("words", "romaji", "translate"),
+        extra = {"level" : "N5"},
     ),
 )
 
